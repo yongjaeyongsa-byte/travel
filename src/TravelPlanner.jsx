@@ -20,6 +20,8 @@ export default function TravelPlanner() {
   const [tab, setTab] = useState('home')
   const [query, setQuery] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
+  // 찜한 관광지 id 목록이에요. LocalStorage 에 저장돼요.
+  const [likedIds, setLikedIds] = useLocalStorage('travel-liked', [])
 
   // 설정에서 고른 화면 모드(light / dark / auto)를 저장해요.
   const [themeMode, setThemeMode] = useLocalStorage('travel-theme', 'auto')
@@ -61,6 +63,16 @@ export default function TravelPlanner() {
     setActiveDayId(day.id)
   }
 
+  function toggleLike(placeId) {
+    setLikedIds((prev) =>
+      prev.includes(placeId) ? prev.filter((id) => id !== placeId) : [...prev, placeId],
+    )
+  }
+
+  function changeMemo(dayId, memo) {
+    setDays((prev) => prev.map((d) => (d.id === dayId ? { ...d, memo } : d)))
+  }
+
   function removeDay(dayId) {
     setDays((prev) => prev.filter((d) => d.id !== dayId))
   }
@@ -100,7 +112,13 @@ export default function TravelPlanner() {
       </div>
       <div className="place-grid">
         {shownPlaces.map((place) => (
-          <PlaceCard key={place.id} place={place} onAdd={addPlace} />
+          <PlaceCard
+            key={place.id}
+            place={place}
+            onAdd={addPlace}
+            liked={likedIds.includes(place.id)}
+            onToggleLike={toggleLike}
+          />
         ))}
       </div>
     </>
@@ -115,7 +133,7 @@ export default function TravelPlanner() {
 
       {menuOpen && (
         <nav className="side-menu">
-          {[['home', '홈'], ['search', '검색'], ['plan', '내 일정'], ['settings', '설정']].map(([id, label]) => (
+          {[['home', '홈'], ['search', '검색'], ['favorite', '찜 목록'], ['plan', '내 일정'], ['settings', '설정']].map(([id, label]) => (
             <button
               key={id}
               onClick={() => {
@@ -150,6 +168,24 @@ export default function TravelPlanner() {
           </>
         )}
 
+        {tab === 'favorite' && (
+          <>
+            <h2 className="section-title">찜 목록</h2>
+            {likedIds.length === 0 && <p className="empty">하트(♡)를 누르면 여기에 모여요.</p>}
+            <div className="place-grid">
+              {PLACES.filter((p) => likedIds.includes(p.id)).map((place) => (
+                <PlaceCard
+                  key={place.id}
+                  place={place}
+                  onAdd={addPlace}
+                  liked
+                  onToggleLike={toggleLike}
+                />
+              ))}
+            </div>
+          </>
+        )}
+
         {tab === 'plan' && (
           <Itinerary
             days={days}
@@ -158,6 +194,7 @@ export default function TravelPlanner() {
             onAddDay={addDay}
             onRemoveDay={removeDay}
             onChangeDate={changeDate}
+            onChangeMemo={changeMemo}
             onRemoveItem={removeItem}
             onChangeCost={changeCost}
           />

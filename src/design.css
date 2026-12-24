@@ -249,6 +249,42 @@
   --brand-soft: #3d2d4d;
 }
 
+/* 찜 버튼(하트) */
+.place-card {
+  position: relative;
+}
+
+.like-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--brand);
+}
+
+.like-btn.on {
+  color: #e0245e;
+}
+
+/* 여행 메모 입력칸 */
+.day-memo {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  padding: 8px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  resize: vertical;
+}
+
 /* 컴퓨터 화면(900px 이상): 화면을 넓히고 카드를 가로로 여러 개 배치해요. */
 @media (min-width: 900px) {
   .phone,

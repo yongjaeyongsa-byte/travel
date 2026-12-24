@@ -11,6 +11,7 @@ export default function Itinerary({
   onAddDay,
   onRemoveDay,
   onChangeDate,
+  onChangeMemo,
   onRemoveItem,
   onChangeCost,
 }) {
@@ -67,6 +68,14 @@ export default function Itinerary({
             </ul>
 
             <p className="day-cost">이날 경비: {won(sumCost(day.items))}</p>
+
+            <textarea
+              className="day-memo"
+              placeholder="이날의 메모 (준비물, 맛집 등)"
+              value={day.memo || ''}
+              onChange={(e) => onChangeMemo(day.id, e.target.value)}
+              aria-label={`${index + 1}일차 메모`}
+            />
           </div>
         )
       })}
