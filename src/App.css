@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+  color: #222;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  background: var(--bg);
+  transition: background-color 0.6s ease;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 4px;
+}
+
+header p {
+  margin: 0 0 20px;
+  color: #555;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* 기분 선택 버튼 */
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mood {
+  font-size: 15px;
+}
+
+.mood.selected {
+  background: #222;
+  color: #fff;
+}
+
+/* 탭 */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tabs .active {
+  background: #222;
+  color: #fff;
+}
+
+.status {
+  color: #333;
+}
+
+.status.error {
+  color: #c62828;
+}
+
+/* 카드 목록 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin: 10px 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card p {
+  margin: 0 0 10px;
+  color: #666;
+  font-size: 14px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.card-actions button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.fav.on {
+  background: #ffd54f;
+}
