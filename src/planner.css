@@ -5,8 +5,8 @@
 body {
   margin: 0;
   font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
-  color: #222;
-  background: #f4f6fb;
+  color: var(--text);
+  background: var(--bg);
 }
 
 .app {
@@ -47,7 +47,7 @@ button:hover {
 }
 
 button.primary {
-  background: #2563eb;
+  background: var(--brand);
   color: #fff;
 }
 
@@ -57,7 +57,7 @@ button.danger {
 }
 
 button.active {
-  background: #222;
+  background: var(--brand);
   color: #fff;
 }
 
@@ -113,7 +113,7 @@ input[type='number'] {
 
 .place-meta {
   margin: 0;
-  color: #2563eb;
+  color: var(--brand);
   font-size: 13px;
 }
 
@@ -153,14 +153,14 @@ input[type='number'] {
 }
 
 .day-box {
-  border: 2px solid #eee;
+  border: 2px solid var(--line);
   border-radius: 12px;
   padding: 10px;
   margin-bottom: 12px;
 }
 
 .day-box.active {
-  border-color: #2563eb;
+  border-color: var(--brand);
 }
 
 .day-title {
