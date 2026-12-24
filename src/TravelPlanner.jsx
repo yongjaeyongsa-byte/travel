@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './planner.css'
 import './design.css'
 import { PLACES } from './data/places'
@@ -6,6 +6,7 @@ import { useLocalStorage } from './hooks/useLocalStorage'
 import PlaceCard from './components/PlaceCard'
 import Itinerary from './components/Itinerary'
 import BottomNav from './components/BottomNav'
+import Carousel from './components/Carousel'
 
 // 겹치지 않는 id 를 만들어요.
 const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
@@ -18,6 +19,21 @@ export default function TravelPlanner() {
   const [region, setRegion] = useState('전체')
   const [tab, setTab] = useState('home')
   const [query, setQuery] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // 설정에서 고른 화면 모드(light / dark / auto)를 저장해요.
+  const [themeMode, setThemeMode] = useLocalStorage('travel-theme', 'auto')
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
+
+  // 기기의 밝기 설정이 바뀌면 자동 모드도 따라 바뀌어요.
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const onChange = (e) => setSystemDark(e.matches)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  const theme = themeMode === 'auto' ? (systemDark ? 'dark' : 'light') : themeMode
 
   const regions = ['전체', ...new Set(PLACES.map((p) => p.region))]
   // 검색 화면에서만 글자로 거르고, 홈에서는 지역 필터만 써요.
@@ -91,13 +107,33 @@ export default function TravelPlanner() {
   )
 
   return (
-    <div className="phone">
-      <div className="top-bar">✈️ 나만의 여행 플래너</div>
+    <div className="phone" data-theme={theme}>
+      <header className="top-bar">
+        <button className="menu-btn" onClick={() => setMenuOpen((v) => !v)} aria-label="메뉴 열기">☰</button>
+        <span>✈️ 나만의 여행 플래너</span>
+      </header>
+
+      {menuOpen && (
+        <nav className="side-menu">
+          {[['home', '홈'], ['search', '검색'], ['plan', '내 일정'], ['settings', '설정']].map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => {
+                setTab(id)
+                setMenuOpen(false)
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+      )}
 
       <main className="screen">
         {tab === 'home' && (
           <>
-            <h2 className="section-title">추천 여행지</h2>
+            <h2 className="section-title">지역별 추천 여행지</h2>
+            <Carousel items={shownPlaces} />
             {placeList}
           </>
         )}
@@ -131,6 +167,15 @@ export default function TravelPlanner() {
           <section className="settings">
             <h2>설정</h2>
             <p>일정과 경비는 이 기기의 브라우저(LocalStorage)에 저장돼요.</p>
+            <h3>화면 모드</h3>
+            <div className="theme-tabs">
+              {[['light', '밝은 모드'], ['dark', '다크 모드'], ['auto', '자동 모드']].map(([id, label]) => (
+                <button key={id} className={themeMode === id ? 'active' : ''} onClick={() => setThemeMode(id)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="muted">자동 모드는 기기의 밝기 설정을 따라가요.</p>
           </section>
         )}
       </main>
